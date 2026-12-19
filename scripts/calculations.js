@@ -1,4 +1,4 @@
-let budgetValue = 0;
+let budgetValue;
 let totalExpensesValue = 0;
 let averageExpensesValue = 0;
 let balanceColor = "green";
@@ -18,6 +18,14 @@ let expenseEntries = [
   ["subscriptions", 14],
   ["groceries", 28],
   ["subscriptions", 12],
+];
+
+let cathegories = [
+  "groceries",
+  "restaurants",
+  "transport",
+  "home",
+  "subscriptions",
 ];
 
 let expensesLegth = expenseEntries.length;
@@ -46,43 +54,58 @@ function calculateBalance() {
   return budgetValue - totalExpensesValue;
 }
 
-console.log("Saldo: $" + calculateBalance());
 balance = calculateBalance();
 
 function updateBalanceColor() {
+  balance = calculateBalance();
+
   if (balance < 0) {
     balanceColor = "red";
     console.log("Balance color:", balanceColor);
-    // } else if ((balance * 100) / budgetValue < 25) {
-    //   balanceColor = "orange";
-    //   console.log("Balance color:", balanceColor);
-  } else if (balance > 0) {
+  } else if ((balance * 100) / budgetValue < 25) {
+    balanceColor = "orange";
+    console.log("Balance color:", balanceColor);
+  } else {
     balanceColor = "green";
     console.log("Balance color:", balanceColor);
   }
 }
 
-updateBalanceColor();
+function calculateCategoryExpenses(category) {
+  let categoryTotal = 0;
 
-// function calculateCategoryExpenses(expenses = expenseEntries) {
-//   for (const expense of expenses) {
-//     if (expense[0] === "groceries") {
-//       groceries += expense[1];
-//       console.log("Total of groceries " + groceries);
-//     } else if (expense[0] === "restaurants") {
-//       restaurants += expense[1];
-//       console.log("Total of restaurants " + restaurants);
-//     } else if (expense[0] === "subscriptions") {
-//       subscriptions += expense[1];
-//       console.log("Total of subscriptions " + subscriptions);
-//     } else if (expense[0] === "transport") {
-//       transport += expense[1];
-//       console.log("Total of transport " + transport);
-//     } else {
-//       home += expense[1];
-//       console.log("Total of home " + home);
-//     }
-//   }
-// }
+  for (const expense of expenseEntries) {
+    if (expense[0] === category) {
+      categoryTotal += expense[1];
+    }
+  }
+  return categoryTotal;
+}
 
-// calculateCategoryExpenses(expenseEntries);
+let categoriesData = [];
+
+function calculateLargestCategory() {
+  const categoriesData = [];
+
+  for (const category of cathegories) {
+    categoriesData.push([category, calculateCategoryExpenses(category)]);
+  }
+
+  let biggestCategory = categoriesData[0];
+
+  for (const categoryData of categoriesData) {
+    if (categoryData[1] > biggestCategory[1]) {
+      biggestCategory = categoryData;
+    }
+  }
+
+  return biggestCategory[0];
+}
+
+function addExpenseEntry(newExpense) {
+  const [category, amount] = newExpense;
+
+  totalExpensesValue += amount;
+
+  expenseEntries.push([category, amount]);
+}
