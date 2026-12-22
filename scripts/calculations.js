@@ -1,4 +1,4 @@
-let budgetValue;
+let budgetValue = 1000;
 let totalExpensesValue = 0;
 let averageExpensesValue = 0;
 let balanceColor = "green";
@@ -29,9 +29,11 @@ let cathegories = [
 ];
 
 let expensesLegth = expenseEntries.length;
+console.log(typeof expensesLegth);
 
 for (const expenseEntrie of expenseEntries) {
   totalExpensesValue += expenseEntrie[1];
+  console.log(typeof totalExpensesValue);
 }
 
 console.log("Valor total de los gastos: $" + totalExpensesValue);
@@ -45,16 +47,19 @@ function calculateAverageExpense() {
 }
 
 averageExpensesValue = calculateAverageExpense();
+console.log(typeof calculateAverageExpense());
 
 console.log(
   "Valor promedio de los gastos: $" + averageExpensesValue.toFixed(2),
 );
+console.log(typeof averageExpensesValue);
 
 function calculateBalance() {
   return budgetValue - totalExpensesValue;
 }
 
 balance = calculateBalance();
+console.log(typeof calculateBalance());
 
 function updateBalanceColor() {
   balance = calculateBalance();
@@ -77,6 +82,7 @@ function calculateCategoryExpenses(category) {
   for (const expense of expenseEntries) {
     if (expense[0] === category) {
       categoryTotal += expense[1];
+      console.log(categoryTotal);
     }
   }
   return categoryTotal;
